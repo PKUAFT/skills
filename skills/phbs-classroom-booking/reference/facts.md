@@ -6,7 +6,7 @@
 | --- | --- |
 | 学院活动申请问卷 | https://www.wjx.top/jq/90623641.aspx，题库见 [questionnaire.md](questionnaire.md) |
 | 物业教室预约系统 | https://booking.phbs.pku.edu.cn/ |
-| 社团部 | shetuan@sz.pku.edu.cn |
+| 社团部 | pkusztwstb@pku.edu.cn |
 | 学院审核（校外人员） | xiangdc@phbs.pku.edu.cn，向杜春老师 |
 | 50 人以上另交方案 | wangyi@phbs.pku.edu.cn |
 | 114 现场确认 | 汇丰大楼 114，唐虹波老师 |

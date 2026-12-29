@@ -1,0 +1,4 @@
+interface:
+  display_name: "PKUSZ 社团活动统计与填报"
+  short_description: "整理北大深研院各社团的活动总结、人数依据和现场照片，逐场核对问卷与回执"
+  default_prompt: "请用 $pkusz-activity-reporting 按北大深研院最新社团活动统计通知整理本期材料，列出可填报场次和待补项。"

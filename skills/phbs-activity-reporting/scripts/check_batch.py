@@ -28,8 +28,11 @@ def audit(args):
         fields = next(csv.reader(f))
     with args.ledger.open(encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f, strict=True)
-        if reader.fieldnames != fields:
-            raise ValueError("请使用随附台账的完整表头及列顺序")
+        columns = reader.fieldnames or []
+        if len(set(columns)) != len(columns) or any(not col.strip() for col in columns):
+            raise ValueError("台账列名不能重复或留空")
+        if missing := [field for field in fields if field not in columns]:
+            raise ValueError("缺少模板列 " + "、".join(missing))
         rows = list(reader)
 
     root = args.ledger.resolve().parent
@@ -56,13 +59,15 @@ def audit(args):
         if missing:
             errors.append(f"{tag} 缺少 {'、'.join(missing)}")
         try:
-            if date.fromisoformat(row["日期"]).isoformat() != row["日期"]:
+            if row["日期"] and date.fromisoformat(row["日期"]).isoformat() != row["日期"]:
                 raise ValueError
         except ValueError:
             errors.append(f"{tag} 日期应为 YYYY-MM-DD")
 
-        unique(tag, "编号", row["编号"])
-        unique(tag, "日期和活动名称", (row["日期"], row["活动名称"]))
+        if row["编号"]:
+            unique(tag, "编号", row["编号"])
+        if row["日期"] and row["活动名称"]:
+            unique(tag, "日期和活动名称", (row["日期"], row["活动名称"]))
         summary = row["总结材料"]
         url = urlsplit(summary)
         if not (url.scheme in {"http", "https"} and url.hostname):

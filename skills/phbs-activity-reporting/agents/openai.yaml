@@ -1,0 +1,4 @@
+interface:
+  display_name: "汇丰社团活动统计与填报"
+  short_description: "整理北大金融科技协会的活动证据、总结和照片，按场核对问卷与回执"
+  default_prompt: "请用 $phbs-activity-reporting 按最新通知整理本期活动、总结和照片，列出可以填报的场次及缺失材料。"

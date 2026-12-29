@@ -1,0 +1,4 @@
+# Private working copies and evidence
+local/
+*.local.csv
+__pycache__/
